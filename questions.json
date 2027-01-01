@@ -37,9 +37,15 @@
         {
           "id": "rent_receipt",
           "label": "٤. چەند کرێ وەرگیراوە و لە ساڵی نوێدا هیچ وەسڵ کراوە؟",
-          "type": "textarea",
+          "type": "rent_group",
           "required": true,
-          "placeholder": "بڕی کرێ / بەڵێ یان نەخێر + وردەکاری وەسڵ"
+          "rent_label": "بڕی کرێی وەرگیراو",
+          "rent_placeholder": "بۆ نموونە: 500$ یان 500,000 دینار",
+          "receipt_question": "ئایا لە ساڵی نوێدا هیچ وەسڵێک کراوە؟",
+          "yes_label": "بەڵێ",
+          "no_label": "نەخێر",
+          "details_label": "وردەکاری وەسڵ",
+          "details_placeholder": "ژمارەی وەسڵ، بەروار، یان وردەکارییەکانی بنووسە..."
         },
         {
           "id": "deposit_amount",
@@ -85,9 +91,15 @@
         {
           "id": "rent_receipt",
           "label": "٤. كم مقدار الإيجار المستلم وهل تم إصدار أي وصل في السنة الجديدة؟",
-          "type": "textarea",
+          "type": "rent_group",
           "required": true,
-          "placeholder": "المبلغ / نعم أو لا + تفاصيل الوصل"
+          "rent_label": "مقدار الإيجار المستلم",
+          "rent_placeholder": "مثال: 500$ أو 500,000 دينار",
+          "receipt_question": "هل تم إصدار أي وصل في السنة الجديدة؟",
+          "yes_label": "نعم",
+          "no_label": "لا",
+          "details_label": "تفاصيل الوصل",
+          "details_placeholder": "اكتب رقم الوصل، التاريخ، أو التفاصيل..."
         },
         {
           "id": "deposit_amount",
