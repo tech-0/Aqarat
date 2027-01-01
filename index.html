@@ -6,7 +6,7 @@
   <title>عقارات باب الجنة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-page: #060608;
@@ -24,6 +24,7 @@
       --title-color: #f0d78c;
       --greeting-bg: rgba(212, 175, 55, 0.05);
       --greeting-border: rgba(212, 175, 55, 0.13);
+      --subcard-bg: rgba(212, 175, 55, 0.04);
       --input-bg: rgba(10, 10, 12, 0.8);
       --input-focus-bg: rgba(14, 13, 10, 0.96);
       --input-border: rgba(212, 175, 55, 0.22);
@@ -50,6 +51,7 @@
       --title-color: #8a6412;
       --greeting-bg: rgba(176, 133, 34, 0.08);
       --greeting-border: rgba(176, 133, 34, 0.2);
+      --subcard-bg: rgba(176, 133, 34, 0.06);
       --input-bg: rgba(255, 255, 255, 0.85);
       --input-focus-bg: #ffffff;
       --input-border: rgba(168, 128, 36, 0.28);
@@ -67,7 +69,7 @@
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+      font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
       color: var(--text-main);
       background-color: var(--bg-page);
       background-image:
@@ -83,7 +85,7 @@
 
     .card {
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
       backdrop-filter: blur(22px);
@@ -204,8 +206,8 @@
     }
 
     .brand {
-      font-weight: 800;
-      font-size: clamp(1.15rem, 3vw, 1.38rem);
+      font-weight: 700;
+      font-size: clamp(1.18rem, 3vw, 1.4rem);
       background: linear-gradient(135deg, var(--gold-light), var(--gold-main), var(--gold-dark));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -216,7 +218,7 @@
       font-size: clamp(1rem, 2.8vw, 1.16rem);
       font-weight: 700;
       color: var(--title-color);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     .greeting {
@@ -231,7 +233,7 @@
     }
 
     .field-group {
-      margin-bottom: 15px;
+      margin-bottom: 16px;
     }
 
     label {
@@ -241,6 +243,94 @@
       font-weight: 600;
       color: var(--text-main);
       line-height: 1.55;
+    }
+
+    .sub-card {
+      background: var(--subcard-bg);
+      border: 1px solid var(--greeting-border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .sub-label {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .yn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .yn-option {
+      position: relative;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .yn-option input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .yn-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: all 0.22s ease;
+    }
+
+    .yn-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--input-border);
+      display: grid;
+      place-items: center;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .yn-dot::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #090704;
+      transform: scale(0);
+      transition: transform 0.2s ease;
+    }
+
+    .yn-option input:checked + .yn-box {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-main));
+      border-color: var(--gold-light);
+      color: #090704;
+      box-shadow: 0 8px 22px rgba(201, 162, 63, 0.26);
+    }
+
+    .yn-option input:checked + .yn-box .yn-dot {
+      border-color: #090704;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .yn-option input:checked + .yn-box .yn-dot::after {
+      transform: scale(1);
     }
 
     input,
@@ -278,7 +368,7 @@
 
     textarea {
       resize: vertical;
-      min-height: 92px;
+      min-height: 88px;
     }
 
     .actions {
@@ -296,7 +386,7 @@
       background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-main) 50%, var(--gold-dark) 100%);
       color: #090704;
       font-family: inherit;
-      font-weight: 800;
+      font-weight: 700;
       font-size: 1rem;
       cursor: pointer;
       box-shadow: 0 10px 26px rgba(176, 133, 34, 0.28);
@@ -320,7 +410,7 @@
       background: var(--secondary-btn-bg);
       color: var(--secondary-btn-text);
       font-family: inherit;
-      font-weight: 700;
+      font-weight: 600;
       font-size: 0.94rem;
       cursor: pointer;
       transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
@@ -388,7 +478,6 @@
     let currentLang = "ckb";
     let toastTimer = null;
 
-    // دۆخی تاریک و ڕووناک
     const themeToggle = document.getElementById("themeToggle");
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
@@ -402,7 +491,6 @@
       applyTheme(current === "dark" ? "light" : "dark");
     });
 
-    // خوێندنەوەی زمان لە URL
     function getLangFromURL() {
       const params = new URLSearchParams(window.location.search);
       const lang = (params.get("lang") || "").toLowerCase().trim();
@@ -415,7 +503,6 @@
       window.history.replaceState({}, "", url);
     }
 
-    // بەڕێوەبردنی لۆگۆ
     const logoImg = document.getElementById("brandLogo");
     const logoFallback = document.getElementById("logoFallback");
     logoImg.addEventListener("error", () => {
@@ -429,11 +516,26 @@
 
     function buildMessage() {
       const loc = configData.locales[currentLang];
+      const empty = loc.empty_value || "نییە";
       const lines = [`${loc.header_emoji || "📋"} *${loc.title}*`];
 
       for (const q of loc.questions) {
-        const val = (document.getElementById(q.id)?.value || "").trim() || (loc.empty_value || "نییە");
-        lines.push(`• ${q.label}: ${val}`);
+        if (q.type === "rent_group") {
+          const amount = (document.getElementById(`${q.id}_amount`)?.value || "").trim() || empty;
+          const selected = document.querySelector(`input[name="${q.id}_yn"]:checked`);
+          const ynValue = selected ? selected.value : empty;
+          const details = (document.getElementById(`${q.id}_details`)?.value || "").trim();
+
+          lines.push(`• ${q.label}`);
+          lines.push(`   - ${q.rent_label}: ${amount}`);
+          lines.push(`   - ${q.receipt_question}: ${ynValue}`);
+          if (details) {
+            lines.push(`   - ${q.details_label}: ${details}`);
+          }
+        } else {
+          const val = (document.getElementById(q.id)?.value || "").trim() || empty;
+          lines.push(`• ${q.label}: ${val}`);
+        }
       }
       return lines.join("\n");
     }
@@ -474,32 +576,98 @@
 
         const label = document.createElement("label");
         label.textContent = q.label;
-        label.htmlFor = q.id;
+        if (q.type !== "rent_group") label.htmlFor = q.id;
         group.appendChild(label);
 
-        let el;
-        if (q.type === "select") {
-          el = document.createElement("select");
-          for (const opt of q.options || []) {
-            const option = document.createElement("option");
-            option.value = opt;
-            option.textContent = opt;
-            el.appendChild(option);
-          }
-        } else if (q.type === "textarea") {
-          el = document.createElement("textarea");
-          el.rows = 3;
-          el.placeholder = q.placeholder || "";
+        if (q.type === "rent_group") {
+          const subCard = document.createElement("div");
+          subCard.className = "sub-card";
+
+          // ١. خانەی بڕی کرێ
+          const rentWrap = document.createElement("div");
+          const rentLbl = document.createElement("label");
+          rentLbl.className = "sub-label";
+          rentLbl.htmlFor = `${q.id}_amount`;
+          rentLbl.textContent = q.rent_label;
+          const rentInput = document.createElement("input");
+          rentInput.type = "text";
+          rentInput.id = `${q.id}_amount`;
+          rentInput.placeholder = q.rent_placeholder || "";
+          rentInput.required = Boolean(q.required);
+          rentWrap.append(rentLbl, rentInput);
+
+          // ٢. هەڵبژاردنی بەڵێ / نەخێر
+          const ynWrap = document.createElement("div");
+          const ynLbl = document.createElement("div");
+          ynLbl.className = "sub-label";
+          ynLbl.textContent = q.receipt_question;
+
+          const ynGroup = document.createElement("div");
+          ynGroup.className = "yn-group";
+
+          const makeRadio = (val) => {
+            const opt = document.createElement("label");
+            opt.className = "yn-option";
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = `${q.id}_yn`;
+            radio.value = val;
+            if (q.required) radio.required = true;
+
+            const box = document.createElement("span");
+            box.className = "yn-box";
+            box.innerHTML = `<span class="yn-dot"></span><span>${val}</span>`;
+
+            opt.append(radio, box);
+            return opt;
+          };
+
+          ynGroup.append(makeRadio(q.yes_label), makeRadio(q.no_label));
+          ynWrap.append(ynLbl, ynGroup);
+
+          // ٣. خانەی وردەکاری وەسڵ (هەمیشە دیار و ئارەزوومەندانە)
+          const detailsWrap = document.createElement("div");
+          const detailsLbl = document.createElement("label");
+          detailsLbl.className = "sub-label";
+          detailsLbl.htmlFor = `${q.id}_details`;
+          const optionalTag = currentLang === "ar" ? " (اختياري)" : " (ئارەزوومەندانە)";
+          detailsLbl.textContent = `${q.details_label}${optionalTag}`;
+
+          const detailsInput = document.createElement("textarea");
+          detailsInput.id = `${q.id}_details`;
+          detailsInput.rows = 2;
+          detailsInput.placeholder = q.details_placeholder || "";
+          detailsInput.required = false;
+          detailsWrap.append(detailsLbl, detailsInput);
+
+          subCard.append(rentWrap, ynWrap, detailsWrap);
+          group.appendChild(subCard);
         } else {
-          el = document.createElement("input");
-          el.type = q.type || "text";
-          el.placeholder = q.placeholder || "";
+          let el;
+          if (q.type === "select") {
+            el = document.createElement("select");
+            for (const opt of q.options || []) {
+              const option = document.createElement("option");
+              option.value = opt;
+              option.textContent = opt;
+              el.appendChild(option);
+            }
+          } else if (q.type === "textarea") {
+            el = document.createElement("textarea");
+            el.rows = 3;
+            el.placeholder = q.placeholder || "";
+          } else {
+            el = document.createElement("input");
+            el.type = q.type || "text";
+            el.placeholder = q.placeholder || "";
+          }
+
+          el.id = q.id;
+          el.name = q.id;
+          el.required = Boolean(q.required);
+          group.appendChild(el);
         }
 
-        el.id = q.id;
-        el.name = q.id;
-        el.required = Boolean(q.required);
-        group.appendChild(el);
         container.appendChild(group);
       }
     }
@@ -527,7 +695,6 @@
       btn.addEventListener("click", () => renderLocale(btn.dataset.lang, true));
     });
 
-    // ناردن بۆ وەتساپ
     document.getElementById("waForm").addEventListener("submit", (e) => {
       e.preventDefault();
       if (!configData) return;
@@ -537,7 +704,6 @@
       window.location.href = url;
     });
 
-    // کۆپیکردنی دەقی وەڵام
     document.getElementById("copyBtn").addEventListener("click", async () => {
       const form = document.getElementById("waForm");
       if (!configData || !form.reportValidity()) return;
