@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عقارات باب الجنة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #060608;
+      --bg-glow-1: rgba(201, 162, 63, 0.16);
+      --bg-glow-2: rgba(140, 105, 27, 0.14);
+      --bg-glow-3: rgba(240, 215, 140, 0.08);
+      --glass-bg: rgba(18, 16, 13, 0.72);
+      --glass-border: rgba(212, 175, 55, 0.25);
+      --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(240, 215, 140, 0.16);
+      --gold-light: #f0d78c;
+      --gold-main: #c9a23f;
+      --gold-dark: #8c691b;
+      --text-main: #f8f5ee;
+      --text-muted: #b8b0a0;
+      --title-color: #f0d78c;
+      --greeting-bg: rgba(212, 175, 55, 0.05);
+      --greeting-border: rgba(212, 175, 55, 0.13);
+      --input-bg: rgba(10, 10, 12, 0.8);
+      --input-focus-bg: rgba(14, 13, 10, 0.96);
+      --input-border: rgba(212, 175, 55, 0.22);
+      --placeholder: #7c7567;
+      --control-bg: rgba(0, 0, 0, 0.45);
+      --secondary-btn-bg: rgba(212, 175, 55, 0.08);
+      --secondary-btn-text: #f0d78c;
+      --option-bg: #12100d;
+    }
+
+    [data-theme="light"] {
+      --bg-page: #f5f1e8;
+      --bg-glow-1: rgba(201, 162, 63, 0.22);
+      --bg-glow-2: rgba(168, 128, 36, 0.14);
+      --bg-glow-3: rgba(255, 255, 255, 0.7);
+      --glass-bg: rgba(255, 253, 248, 0.78);
+      --glass-border: rgba(168, 128, 36, 0.28);
+      --glass-shadow: 0 20px 50px rgba(107, 82, 24, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --gold-light: #d9b252;
+      --gold-main: #b08522;
+      --gold-dark: #7a5910;
+      --text-main: #1d1912;
+      --text-muted: #5a5244;
+      --title-color: #8a6412;
+      --greeting-bg: rgba(176, 133, 34, 0.08);
+      --greeting-border: rgba(176, 133, 34, 0.2);
+      --input-bg: rgba(255, 255, 255, 0.85);
+      --input-focus-bg: #ffffff;
+      --input-border: rgba(168, 128, 36, 0.28);
+      --placeholder: #8e8575;
+      --control-bg: rgba(176, 133, 34, 0.1);
+      --secondary-btn-bg: rgba(176, 133, 34, 0.1);
+      --secondary-btn-text: #7a5910;
+      --option-bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 15% 15%, var(--bg-glow-1), transparent 42%),
+        radial-gradient(circle at 85% 85%, var(--bg-glow-2), transparent 45%),
+        radial-gradient(circle at 50% 0%, var(--bg-glow-3), transparent 55%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(14px, 3vw, 28px);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: 24px;
+      padding: clamp(18px, 4vw, 30px);
+      box-shadow: var(--glass-shadow);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-main), var(--gold-light), var(--gold-main), transparent);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--control-bg);
+      border: 1px solid var(--glass-border);
+    }
+
+    .lang-btn {
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
+      color: #fffdf7;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(176, 133, 34, 0.28);
+    }
+
+    .theme-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--control-bg);
+      color: var(--gold-main);
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--gold-main);
+      transform: scale(1.04);
+    }
+
+    .logo-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .logo-box {
+      width: 82px;
+      height: 82px;
+      border-radius: 20px;
+      border: 1.5px solid var(--glass-border);
+      background: var(--greeting-bg);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      margin-bottom: 10px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .logo-fallback {
+      font-size: 2rem;
+      color: var(--gold-main);
+      display: none;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: clamp(1.15rem, 3vw, 1.38rem);
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-main), var(--gold-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1rem, 2.8vw, 1.16rem);
+      font-weight: 700;
+      color: var(--title-color);
+      line-height: 1.5;
+    }
+
+    .greeting {
+      margin: 0 0 20px;
+      font-size: 0.91rem;
+      line-height: 1.85;
+      color: var(--text-muted);
+      background: var(--greeting-bg);
+      border: 1px solid var(--greeting-border);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+
+    .field-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 16px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      outline: none;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--placeholder);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--gold-main);
+      box-shadow: 0 0 0 3px rgba(201, 162, 63, 0.2);
+      background: var(--input-focus-bg);
+    }
+
+    select option {
+      background: var(--option-bg);
+      color: var(--text-main);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 92px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: 0;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-main) 50%, var(--gold-dark) 100%);
+      color: #090704;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(176, 133, 34, 0.28);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .submit-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .submit-btn:active,
+    .copy-btn:active {
+      transform: scale(0.985);
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      background: var(--secondary-btn-bg);
+      color: var(--secondary-btn-text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--gold-main);
+    }
+
+    .toast {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--gold-main);
+      min-height: 20px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (min-width: 480px) {
+      .actions {
+        grid-template-columns: 1.4fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <form class="card" id="waForm">
+    <div class="topbar">
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle theme" title="گۆڕینی دۆخی تاریک و ڕووناک">☀️</button>
+      <div class="controls-group">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="ckb">کوردی</button>
+          <button type="button" class="lang-btn" data-lang="ar">العربية</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="logo-header">
+      <div class="logo-box">
+        <img id="brandLogo" src="" alt="عقارات باب الجنة" />
+        <span id="logoFallback" class="logo-fallback" aria-hidden="true">🏛️</span>
+      </div>
+      <div class="brand" id="brandName">عقارات باب الجنة</div>
+    </div>
+
+    <h1 id="formTitle">چاوەڕێ بە...</h1>
+    <p class="greeting" id="greetingText"></p>
+    <div id="questionsContainer"></div>
+
+    <div class="actions">
+      <button type="submit" class="submit-btn" id="submitBtn">ناردنی وەڵام بۆ وەتساپ</button>
+      <button type="button" class="copy-btn" id="copyBtn">کۆپیکردنی وەڵام</button>
+    </div>
+    <div class="toast" id="toastMsg" aria-live="polite"></div>
+  </form>
+
+  <script>
+    let configData = null;
+    let currentLang = "ckb";
+    let toastTimer = null;
+
+    // دۆخی تاریک و ڕووناک
+    const themeToggle = document.getElementById("themeToggle");
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("bab_al_jannah_theme", theme);
+      themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+    applyTheme(localStorage.getItem("bab_al_jannah_theme") || "dark");
+
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    // خوێندنەوەی زمان لە URL
+    function getLangFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      const lang = (params.get("lang") || "").toLowerCase().trim();
+      return lang === "ar" || lang === "ckb" ? lang : "ckb";
+    }
+
+    function updateURLLang(lang) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", lang);
+      window.history.replaceState({}, "", url);
+    }
+
+    // بەڕێوەبردنی لۆگۆ
+    const logoImg = document.getElementById("brandLogo");
+    const logoFallback = document.getElementById("logoFallback");
+    logoImg.addEventListener("error", () => {
+      logoImg.style.display = "none";
+      logoFallback.style.display = "block";
+    });
+    logoImg.addEventListener("load", () => {
+      logoImg.style.display = "block";
+      logoFallback.style.display = "none";
+    });
+
+    function buildMessage() {
+      const loc = configData.locales[currentLang];
+      const lines = [`${loc.header_emoji || "📋"} *${loc.title}*`];
+
+      for (const q of loc.questions) {
+        const val = (document.getElementById(q.id)?.value || "").trim() || (loc.empty_value || "نییە");
+        lines.push(`• ${q.label}: ${val}`);
+      }
+      return lines.join("\n");
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById("toastMsg");
+      toast.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function renderLocale(lang, syncURL = true) {
+      if (!configData || !configData.locales[lang]) return;
+      currentLang = lang;
+      if (syncURL) updateURLLang(lang);
+
+      const loc = configData.locales[lang];
+      document.documentElement.dir = loc.dir || "rtl";
+      document.documentElement.lang = lang;
+      document.title = loc.title || loc.brand;
+      document.getElementById("brandName").textContent = loc.brand;
+      document.getElementById("formTitle").textContent = loc.title;
+      document.getElementById("greetingText").textContent = loc.greeting;
+      document.getElementById("submitBtn").textContent = loc.submit_label;
+      document.getElementById("copyBtn").textContent = loc.copy_label || "کۆپیکردن";
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+
+      for (const q of loc.questions) {
+        const group = document.createElement("div");
+        group.className = "field-group";
+
+        const label = document.createElement("label");
+        label.textContent = q.label;
+        label.htmlFor = q.id;
+        group.appendChild(label);
+
+        let el;
+        if (q.type === "select") {
+          el = document.createElement("select");
+          for (const opt of q.options || []) {
+            const option = document.createElement("option");
+            option.value = opt;
+            option.textContent = opt;
+            el.appendChild(option);
+          }
+        } else if (q.type === "textarea") {
+          el = document.createElement("textarea");
+          el.rows = 3;
+          el.placeholder = q.placeholder || "";
+        } else {
+          el = document.createElement("input");
+          el.type = q.type || "text";
+          el.placeholder = q.placeholder || "";
+        }
+
+        el.id = q.id;
+        el.name = q.id;
+        el.required = Boolean(q.required);
+        group.appendChild(el);
+        container.appendChild(group);
+      }
+    }
+
+    async function initForm() {
+      try {
+        const res = await fetch("./questions.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("Failed to load questions.json");
+        configData = await res.json();
+
+        if (configData.logo_url) {
+          logoImg.src = configData.logo_url;
+        } else {
+          logoImg.style.display = "none";
+          logoFallback.style.display = "block";
+        }
+
+        renderLocale(getLangFromURL(), false);
+      } catch (err) {
+        document.getElementById("formTitle").textContent = "هەڵە لە خوێندنەوەی questions.json";
+      }
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => renderLocale(btn.dataset.lang, true));
+    });
+
+    // ناردن بۆ وەتساپ
+    document.getElementById("waForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!configData) return;
+
+      const phone = String(configData.whatsapp_phone || "").replace(/\D/g, "");
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(buildMessage())}`;
+      window.location.href = url;
+    });
+
+    // کۆپیکردنی دەقی وەڵام
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const form = document.getElementById("waForm");
+      if (!configData || !form.reportValidity()) return;
+
+      const text = buildMessage();
+      const copiedMsg = configData.locales[currentLang].copied_label || "کۆپی کرا ✓";
+
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(copiedMsg);
+      } catch {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        showToast(copiedMsg);
+      }
+    });
+
+    initForm();
+  </script>
+</body>
+</html>
